@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Multi Tool Hub · Working Tools</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.2s ease-in-out;
+        }
+
+        body {
+            background-color: #1E1E2F;
+            color: #EAEAEA;
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .main-header {
+            background: rgba(43, 45, 66, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 48px;
+            padding: 2rem 2.5rem;
+            text-align: center;
+            margin-bottom: 3.5rem;
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 215, 0, 0.15);
+            border: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        .main-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(145deg, #ffffff 0%, #FFD700 85%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .main-header h1::before {
+            content: "✦";
+            font-size: 2.2rem;
+            margin-right: 12px;
+            color: #FFD700;
+        }
+
+        .main-header p {
+            font-size: 1.15rem;
+            margin-top: 0.5rem;
+            color: #D0D0EB;
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .tool-card {
+            background: #3A3D5B;
+            border-radius: 32px;
+            padding: 2rem 1.8rem;
+            box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .tool-card:hover {
+            background: #FFD700;
+            transform: translateY(-8px);
+            box-shadow: 0 32px 48px -16px rgba(255, 215, 0, 0.45);
+        }
+
+        .tool-card:hover h2,
+        .tool-card:hover p,
+        .tool-card:hover label,
+        .tool-card:hover .result-box {
+            color: #1E1E2F;
+        }
+
+        .tool-card h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #EAEAEA;
+        }
+
+        .tool-card p {
+            font-size: 0.85rem;
+            color: #C5C5E0;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        .tool-inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .tool-inputs label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #EAEAEA;
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .tool-inputs input,
+        .tool-inputs select {
+            padding: 0.5rem 0.8rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #EAEAEA;
+            font-size: 0.9rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .tool-inputs input:focus,
+        .tool-inputs select:focus {
+            border-color: #FFD700;
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .tool-inputs input::placeholder {
+            color: #8888aa;
+        }
+
+        .tool-card:hover .tool-inputs input,
+        .tool-card:hover .tool-inputs select {
+            background: rgba(30, 30, 47, 0.1);
+            color: #1E1E2F;
+            border-color: #1E1E2F;
+        }
+
+        .result-box {
+            background: rgba(255, 215, 0, 0.08);
+            border-radius: 16px;
+            padding: 0.8rem 1rem;
+            margin: 0.5rem 0 1rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #FFD700;
+            min-height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .tool-card:hover .result-box {
+            background: rgba(30, 30, 47, 0.15);
+            color: #1E1E2F;
+        }
+
+        .tool-btn {
+            background: #FFD700;
+            border: none;
+            padding: 0.7rem 0;
+            width: 100%;
+            font-size: 0.95rem;
+            font-weight: 700;
+            font-family: inherit;
+            border-radius: 60px;
+            cursor: pointer;
+            color: #1E1E2F;
+            transition: all 0.25s;
+            margin-top: auto;
+        }
+
+        .tool-btn:hover {
+            background: #E6C200;
+            transform: scale(1.02);
+        }
+
+        .tool-card:hover .tool-btn {
+            background: #1E1E2F;
+            color: #FFD700;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 4rem;
+            padding: 1.5rem 0 0.5rem;
+            font-size: 0.9rem;
+            color: #9a9bc2;
+            border-top: 1px solid rgba(255, 215, 0, 0.08);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+            .tools-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            .main-header h1 {
+                font-size: 2rem;
+            }
+            .main-header {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <header class="main-header">
+        <h1>Multi Tool Hub</h1>
+        <p>⚡ 10 working tools — calculate, convert & analyze instantly</p>
+    </header>
+
+    <div class="tools-grid" id="toolsGrid"></div>
+
+    <div class="footer-note">
+        ✨ All tools functional — enter values and click Calculate ✨
+    </div>
+</div>
+
+<script>
+    // ============================================================
+    // TOOL DEFINITIONS with actual calculation functions
+    // ============================================================
+    const tools = [{
+        id: 'emi',
+        name: 'EMI Calculator',
+        desc: 'Monthly loan payment with interest',
+        inputs: [
+            { label: 'Loan Amount (₹)', key: 'principal', type: 'number', placeholder: '500000' },
+            { label: 'Rate (% p.a.)', key: 'rate', type: 'number', placeholder: '8' },
+            { label: 'Tenure (months)', key: 'months', type: 'number', placeholder: '60' }
+        ],
+        calculate: (vals) => {
+            const p = parseFloat(vals.principal) || 0;
+            const r = parseFloat(vals.rate) || 0;
+            const n = parseFloat(vals.months) || 1;
+            if (p <= 0 || r <= 0 || n <= 0) return 'Enter valid values';
+            const monthlyRate = r / 12 / 100;
+            const emi = p * monthlyRate * Math.pow(1 + monthlyRate, n) / (Math.pow(1 + monthlyRate, n) - 1);
+            return `₹${emi.toFixed(2)} / month`;
+        }
+    }, {
+        id: 'sip',
+        name: 'SIP Calculator',
+        desc: 'Future value of monthly investments',
+        inputs: [
+            { label: 'Monthly SIP (₹)', key: 'amount', type: 'number', placeholder: '5000' },
+            { label: 'Rate (% p.a.)', key: 'rate', type: 'number', placeholder: '12' },
+            { label: 'Tenure (years)', key: 'years', type: 'number', placeholder: '10' }
+        ],
+        calculate: (vals) => {
+            const a = parseFloat(vals.amount) || 0;
+            const r = parseFloat(vals.rate) || 0;
+            const y = parseFloat(vals.years) || 1;
+            if (a <= 0 || r <= 0 || y <= 0) return 'Enter valid values';
+            const monthlyRate = r / 12 / 100;
+            const months = y * 12;
+            const fv = a * ((Math.pow(1 + monthlyRate, months) - 1) / monthlyRate) * (1 + monthlyRate);
+            return `₹${fv.toFixed(2)}`;
+        }
+    }, {
+        id: 'loan',
+        name: 'Loan Eligibility',
+        desc: 'Check how much loan you can get',
+        inputs: [
+            { label: 'Monthly Salary (₹)', key: 'salary', type: 'number', placeholder: '50000' },
+            { label: 'Existing EMI (₹)', key: 'existing', type: 'number', placeholder: '10000' },
+            { label: 'Tenure (months)', key: 'months', type: 'number', placeholder: '60' }
+        ],
+        calculate: (vals) => {
+            const salary = parseFloat(vals.salary) || 0;
+            const existing = parseFloat(vals.existing) || 0;
+            const months = parseFloat(vals.months) || 1;
+            if (salary <= 0 || months <= 0) return 'Enter valid values';
+            const maxEmi = salary * 0.5 - existing;
+            if (maxEmi <= 0) return 'Not eligible (EMI too high)';
+            const rate = 10; // 10% p.a.
+            const monthlyRate = rate / 12 / 100;
+            const loanAmount = maxEmi * (Math.pow(1 + monthlyRate, months) - 1) / (monthlyRate * Math.pow(1 + monthlyRate, months));
+            return `₹${loanAmount.toFixed(2)}`;
+        }
+    }, {
+        id: 'salary',
+        name: 'Salary Breakup',
+        desc: 'CTC breakdown & in-hand salary',
+        inputs: [
+            { label: 'CTC (₹)', key: 'ctc', type: 'number', placeholder: '1200000' },
+            { label: 'Basic %', key: 'basicP', type: 'number', placeholder: '40' }
+        ],
+        calculate: (vals) => {
+            const ctc = parseFloat(vals.ctc) || 0;
+            const basicP = parseFloat(vals.basicP) || 40;
+            if (ctc <= 0) return 'Enter valid CTC';
+            const basic = ctc * basicP / 100;
+            const hra = basic * 0.4;
+            const pf = basic * 0.12;
+            const annualDeductions = pf * 12;
+            const inHand = (ctc - annualDeductions) / 12;
+            return `Basic: ₹${basic.toFixed(0)} | HRA: ₹${hra.toFixed(0)} | In-hand: ₹${inHand.toFixed(0)}/mo`;
+        }
+    }, {
+        id: 'gst',
+        name: 'GST Calculator',
+        desc: 'Add or remove GST from amount',
+        inputs: [
+            { label: 'Amount (₹)', key: 'amount', type: 'number', placeholder: '10000' },
+            { label: 'GST %', key: 'gst', type: 'number', placeholder: '18' },
+            { label: 'Type', key: 'type', type: 'select', options: ['Inclusive', 'Exclusive'] }
+        ],
+        calculate: (vals) => {
+            const amount = parseFloat(vals.amount) || 0;
+            const gst = parseFloat(vals.gst) || 0;
+            if (amount <= 0) return 'Enter valid amount';
+            if (vals.type === 'Inclusive') {
+                const base = amount / (1 + gst / 100);
+                const tax = amount - base;
+                return `Base: ₹${base.toFixed(2)} | GST: ₹${tax.toFixed(2)} | Total: ₹${amount}`;
+            } else {
+                const tax = amount * gst / 100;
+                return `Tax: ₹${tax.toFixed(2)} | Total: ₹${(amount + tax).toFixed(2)}`;
+            }
+        }
+    }, {
+        id: 'tax',
+        name: 'Income Tax Calculator',
+        desc: 'Tax liability (Old regime)',
+        inputs: [
+            { label: 'Annual Income (₹)', key: 'income', type: 'number', placeholder: '800000' },
+            { label: 'Deductions (₹)', key: 'deduction', type: 'number', placeholder: '150000' }
+        ],
+        calculate: (vals) => {
+            let income = parseFloat(vals.income) || 0;
+            const deduction = parseFloat(vals.deduction) || 0;
+            if (income <= 0) return 'Enter valid income';
+            income = Math.max(0, income - deduction);
+            let tax = 0;
+            if (income > 1000000) tax += (income - 1000000) * 0.3 + 112500;
+            else if (income > 500000) tax += (income - 500000) * 0.2 + 12500;
+            else if (income > 250000) tax += (income - 250000) * 0.05;
+            const cess = tax * 0.04;
+            return `Tax: ₹${(tax + cess).toFixed(2)} (incl. ${cess.toFixed(2)} cess)`;
+        }
+    }, {
+        id: 'age',
+        name: 'Age Calculator',
+        desc: 'Exact age from date of birth',
+        inputs: [
+            { label: 'Date of Birth', key: 'dob', type: 'date', placeholder: '' }
+        ],
+        calculate: (vals) => {
+            if (!vals.dob) return 'Select your DOB';
+            const birth = new Date(vals.dob);
+            const now = new Date();
+            let years = now.getFullYear() - birth.getFullYear();
+            let months = now.getMonth() - birth.getMonth();
+            let days = now.getDate() - birth.getDate();
+            if (days < 0) { months--; days += new Date(now.getFullYear(), now.getMonth(), 0).getDate(); }
+            if (months < 0) { years--; months += 12; }
+            return `${years}y ${months}m ${days}d`;
+        }
+    }, {
+        id: 'percent',
+        name: 'Percentage Calculator',
+        desc: 'X is what % of Y?',
+        inputs: [
+            { label: 'Value (X)', key: 'x', type: 'number', placeholder: '25' },
+            { label: 'Total (Y)', key: 'y', type: 'number', placeholder: '200' }
+        ],
+        calculate: (vals) => {
+            const x = parseFloat(vals.x) || 0;
+            const y = parseFloat(vals.y) || 1;
+            if (y <= 0) return 'Total must be > 0';
+            return `${(x / y * 100).toFixed(2)}%`;
+        }
+    }, {
+        id: 'unit',
+        name: 'Unit Converter',
+        desc: 'Length: km ↔ miles',
+        inputs: [
+            { label: 'Value', key: 'value', type: 'number', placeholder: '10' },
+            { label: 'From', key: 'from', type: 'select', options: ['Kilometers', 'Miles'] },
+            { label: 'To', key: 'to', type: 'select', options: ['Kilometers', 'Miles'] }
+        ],
+        calculate: (vals) => {
+            const val = parseFloat(vals.value) || 0;
+            if (vals.from === vals.to) return val.toFixed(2);
+            if (vals.from === 'Kilometers' && vals.to === 'Miles') return `${(val * 0.621371).toFixed(4)} miles`;
+            if (vals.from === 'Miles' && vals.to === 'Kilometers') return `${(val * 1.60934).toFixed(4)} km`;
+            return 'Invalid conversion';
+        }
+    }, {
+        id: 'currency',
+        name: 'Currency Converter',
+        desc: 'USD ↔ EUR (live approx)',
+        inputs: [
+            { label: 'Amount', key: 'amount', type: 'number', placeholder: '100' },
+            { label: 'From', key: 'from', type: 'select', options: ['USD', 'EUR', 'GBP', 'INR'] },
+            { label: 'To', key: 'to', type: 'select', options: ['USD', 'EUR', 'GBP', 'INR'] }
+        ],
+        calculate: (vals) => {
+            const rates = { USD: 1, EUR: 0.92, GBP: 0.79, INR: 83.5 };
+            const amount = parseFloat(vals.amount) || 0;
+            if (vals.from === vals.to) return `${amount.toFixed(2)} ${vals.to}`;
+            const inUSD = amount / rates[vals.from];
+            const result = inUSD * rates[vals.to];
+            return `${result.toFixed(2)} ${vals.to}`;
+        }
+    }];
+
+    // ============================================================
+    // RENDER TOOLS
+    // ============================================================
+    const grid = document.getElementById('toolsGrid');
+
+    function renderTools() {
+        let html = '';
+        tools.forEach((tool, index) => {
+            html += `<div class="tool-card" data-tool="${tool.id}">
+                <h2>${tool.name}</h2>
+                <p>${tool.desc}</p>
+                <div class="tool-inputs">`;
+
+            tool.inputs.forEach(input => {
+                if (input.type === 'select') {
+                    html += `<label>${input.label}
+                        <select id="${tool.id}_${input.key}">
+                            ${input.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                        </select>
+                    </label>`;
+                } else {
+                    html += `<label>${input.label}
+                        <input type="${input.type}" id="${tool.id}_${input.key}" placeholder="${input.placeholder || ''}" />
+                    </label>`;
+                }
+            });
+
+            html += `</div>
+                <div class="result-box" id="${tool.id}_result">Enter values & calculate</div>
+                <button class="tool-btn" data-id="${tool.id}">Calculate</button>
+            </div>`;
+        });
+        grid.innerHTML = html;
+
+        // Attach event listeners
+        document.querySelectorAll('.tool-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const id = this.dataset.id;
+                const tool = tools.find(t => t.id === id);
+                if (!tool) return;
+
+                const vals = {};
+                tool.inputs.forEach(input => {
+                    const el = document.getElementById(`${id}_${input.key}`);
+                    if (el) vals[input.key] = el.value;
+                });
+
+                const result = tool.calculate(vals);
+                document.getElementById(`${id}_result`).textContent = result;
+            });
+        });
+
+        // Auto-calculate on Enter key
+        document.querySelectorAll('.tool-inputs input, .tool-inputs select').forEach(el => {
+            el.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    const card = this.closest('.tool-card');
+                    const btn = card?.querySelector('.tool-btn');
+                    if (btn) btn.click();
+                }
+            });
+            el.addEventListener('change', function() {
+                // Optional: auto-calculate on change for better UX
+                const card = this.closest('.tool-card');
+                const btn = card?.querySelector('.tool-btn');
+                if (btn) btn.click();
+            });
+        });
+    }
+
+    renderTools();
+</script>
+</body>
+</html>
